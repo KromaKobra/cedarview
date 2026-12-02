@@ -66,13 +66,13 @@ export `JAVA_HOME` here; see above.
 
 ### The release keystore
 
-`~/keys/cedarview-release.jks`, alias `cedarview`. If you're setting up a new
+`~/.local/share/keys/cedarview-release.jks`, alias `cedarview`. If you're setting up a new
 machine, copy it in from your backup. **Never generate a new one**: a
 different key can't update existing installs (§3.6 of
 `docs/iterating-and-shipping.md`).
 
 ```bash
-chmod 700 ~/keys && chmod 600 ~/keys/cedarview-release.jks
+chmod 700 ~/.local/share/keys && chmod 600 ~/.local/share/keys/cedarview-release.jks
 ```
 
 Keep it out of any plain-text backup (cloud sync, dotfile repos).
@@ -174,7 +174,7 @@ Both release builds need the release key. Enter the passwords at a prompt so
 they never land in your shell history or a file (zsh syntax):
 
 ```zsh
-export QT_ANDROID_KEYSTORE_PATH=~/keys/cedarview-release.jks
+export QT_ANDROID_KEYSTORE_PATH=~/.local/share/keys/cedarview-release.jks
 export QT_ANDROID_KEYSTORE_ALIAS=cedarview
 read -rs 'QT_ANDROID_KEYSTORE_STORE_PASS?Keystore password: '; echo
 read -rs 'QT_ANDROID_KEYSTORE_KEY_PASS?Key password: '; echo

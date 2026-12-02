@@ -15,7 +15,7 @@ This is signed with your debug key, so each run installs over the last one. Add 
 3. Release APK (for GitHub Releases)
 
 First, bump project(CedarView VERSION x.y.z …) in CMakeLists.txt
-export QT_ANDROID_KEYSTORE_PATH=$HOME/keys/cedarview-release.jks
+export QT_ANDROID_KEYSTORE_PATH=$HOME/.local/share/keys/cedarview-release.jks
 export QT_ANDROID_KEYSTORE_ALIAS=cedarview
 export QT_ANDROID_KEYSTORE_STORE_PASS=...
 export QT_ANDROID_KEYSTORE_KEY_PASS=...
@@ -33,4 +33,4 @@ nix develop --command cedarview-android-build -c 'bundletool install-apks --apks
 Things to remember:
 - Never reuse a version number. Play rejects a reused versionCode, and a phone won't install it as an update.
 - Build the first AAB you upload with your real key. That first upload locks in your upload key for good. If you're only testing the build with a throwaway key, add --out-dir /some/scratch/dir so that file can never end up in the repo root and get uploaded by mistake.
-- Back up ~/keys/cedarview-release.jks and its passwords. If you lose them, you can't ship an update that installs over the copies people already have.
+- Back up ~/.local/share/keys/cedarview-release.jks and its passwords. If you lose them, you can't ship an update that installs over the copies people already have.

@@ -36,7 +36,7 @@ from PySide6.QtGui import (QBrush, QGuiApplication, QImage, QLinearGradient,
 
 QGuiApplication(["x"])
 
-ROOT = Path("/home/kroma/Development/cedarview")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "assets"
 SIZE = 512
 
@@ -48,11 +48,6 @@ TREE_FRACTION = 0.50
 # White, with a hint of blue at the far corner. Very nearly flat on purpose —
 # the gradient is there to stop a large white field looking like a rendering
 # error, not to be seen as a gradient.
-#
-# Unlike the foreground, this is NOT sampled from assets/appicon.png; that tile
-# is properly blue and reading it back gave an icon that was blue first and a
-# tree second. The tree carries the colour now and the backdrop gets out of
-# its way.
 PAPER = QColor("#FFFFFF")
 PAPER_TINT = QColor("#E8F1F8")
 

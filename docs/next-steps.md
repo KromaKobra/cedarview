@@ -43,7 +43,7 @@ All of it needs you:
   follow it (§2).
 - The C++ build **on the phone** (§1). The previous, Python build of the same
   design did run there; this one has only been checked off the device.
-- The first **real** `--aab`, signed with `~/keys/cedarview-release.jks`, and
+- The first **real** `--aab`, signed with `~/.local/share/keys/cedarview-release.jks`, and
   the Play Console setup (`docs/iterating-and-shipping.md` §3.3).
 
 ---

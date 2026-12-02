@@ -84,7 +84,7 @@ account`, Microsoft's page on screen, and after you authenticate, `login: `
 
 ### 3. The first real `--aab`
 
-With `~/keys/cedarview-release.jks` — the runbook is §3.3 of
+With `~/.local/share/keys/cedarview-release.jks` — the runbook is §3.3 of
 `docs/iterating-and-shipping.md`. The build has only ever been signed with a
 throwaway key.
 

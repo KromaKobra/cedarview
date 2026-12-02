@@ -23,11 +23,10 @@
     must not close it from under the user. Qt's template carries the same
     value; it is pinned here because the gate checks it.
 
-  * The launcher icon is @mipmap/icon: an adaptive icon on API 26+
-    (res/mipmap-anydpi-v26/icon.xml) over two layers, with the flat PNG as the
-    fallback. CMakeLists.txt copies all three PNGs in from assets/ at
-    configure time, so assets/ stays the single source that
-    scripts/make-icon-layers writes.
+  * The launcher icon is @mipmap/icon, defined in
+    res/mipmap-anydpi-v26/icon.xml. The app's minimum SDK is API 28, so the
+    adaptive icon works on every supported Android version. CMakeLists.txt
+    copies the two PNG layers from assets/ at configure time.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

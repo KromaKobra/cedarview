@@ -81,20 +81,14 @@ like they had done nothing.
 
 ## 2.1 What you have now
 
-Three files in `assets/`, the single source for the launcher icon:
+`CMakeLists.txt` copies `assets/appicon_foreground.png` and
+`assets/appicon_background.png` into the Android package at configure time.
+The manifest names `@mipmap/icon`, which is defined by
+`android/res/mipmap-anydpi-v26/icon.xml`. The app requires Android 9 (API 28),
+so all supported versions use these adaptive icon layers.
 
-| File | Role |
-|---|---|
-| `appicon_foreground.png`, `appicon_background.png` | the adaptive icon's two layers (Android 8+) |
-| `appicon.png` | the flat fallback for anything older |
-
-`CMakeLists.txt` copies them into the Android package as `mipmap/icon*.png`
-at configure time, beside `android/res/mipmap-anydpi-v26/icon.xml`, which
-composes the two layers. The manifest names `@mipmap/icon`.
-
-This is **not** the tree in the app's header bar. That is `qml/icon.png`,
-loaded by `Main.qml` and compiled into the binary with the QML. Changing one
-does not change the other; keep them visually related by hand.
+`qml/icon.png` is embedded in the app and displayed by `WelcomeView.qml`.
+Update it with the new tree artwork before regenerating the Android layers.
 
 ### Requirements
 
@@ -108,16 +102,10 @@ does not change the other; keep them visually related by hand.
 
 Worth writing down, because the obvious diagnosis is wrong.
 
-`assets/appicon.png` is a rounded-square tile that fills its 512×512 canvas —
-measured, zero transparent margin. So when the launcher showed the tree small
-inside a larger rounded shape, **there was no padding in the file to remove**
-and scaling the art up would have achieved nothing.
-
-The shrinking is Android's *legacy icon treatment*. With no adaptive layers, the
-system takes the single flat icon, normalises it into the 66% safe zone, and
-draws its own backdrop behind it. Art that is itself a rounded tile therefore
-renders as a tile inside a tile, with the actual mark down around 45% of the
-visible icon.
+Android's legacy icon treatment scaled the old rounded tile into the 66% safe
+zone and drew a backdrop behind it. The tree filled around 45% of the visible
+icon. The adaptive icon gives the launcher separate foreground and background
+layers to mask.
 
 The geometry that matters for the two-layer format:
 
@@ -133,11 +121,9 @@ Two consequences, and they are the whole recipe:
   is never seen, so a background with its own rounded corners just reintroduces
   the original problem one layer down.
 * **The foreground is sized as a fraction of the canvas, not of the visible
-  area.** `scripts/make-icon-layers` has one knob, `TREE_FRACTION`, currently
-  `0.56` — the tree's longest side at 56% of 512px, which is ~84% of the
-  visible icon. It trims the source art's own transparent margin first, so the
-  fraction means the tree and not the tree plus whatever padding the file came
-  with.
+  area.** `scripts/make-icon-layers` trims the source art's transparent margin
+  before applying `TREE_FRACTION`. The current value, `0.50`, gives the tree a
+  height of 256px, or 75% of the visible icon.
 
 Regenerate and eyeball the masks:
 
@@ -230,7 +216,7 @@ more than once.* Internal testing (up to 100 testers) is not gated by it.
 $EDITOR CMakeLists.txt           # project(CedarView VERSION 0.2.0 …)
 
 # 2. Build the bundle, signed with your UPLOAD key.
-export QT_ANDROID_KEYSTORE_PATH=$HOME/keys/cedarview-release.jks
+export QT_ANDROID_KEYSTORE_PATH=$HOME/.local/share/keys/cedarview-release.jks
 export QT_ANDROID_KEYSTORE_ALIAS=cedarview
 export QT_ANDROID_KEYSTORE_STORE_PASS=...
 export QT_ANDROID_KEYSTORE_KEY_PASS=...
@@ -261,7 +247,7 @@ In Play Console:
 
 1. **App signing.** Play App Signing is mandatory for new apps. The simplest
    choice is to let Google generate the app-signing key and register
-   `~/keys/cedarview-release.jks` as the **upload** key. The applicationId is
+   `~/.local/share/keys/cedarview-release.jks` as the **upload** key. The applicationId is
    new, so there is no existing install base to stay key-compatible with.
 2. **Privacy policy URL**:
    `https://github.com/KromaKobra/cedarview/blob/main/PRIVACY.md`. The app links
@@ -307,7 +293,7 @@ update.
 
 ```bash
 keytool -genkeypair -v \
-  -keystore ~/keys/cedarview-release.jks \
+  -keystore ~/.local/share/keys/cedarview-release.jks \
   -alias cedarview -keyalg RSA -keysize 4096 -validity 10000
 ```
 
@@ -324,7 +310,7 @@ Do not commit it; `~/keys/` or a password manager, not the repo.
 $EDITOR CMakeLists.txt           # project(CedarView VERSION 0.2.0 …)
 
 # 2. Build signed.
-export QT_ANDROID_KEYSTORE_PATH=$HOME/keys/cedarview-release.jks
+export QT_ANDROID_KEYSTORE_PATH=$HOME/.local/share/keys/cedarview-release.jks
 export QT_ANDROID_KEYSTORE_ALIAS=cedarview
 export QT_ANDROID_KEYSTORE_STORE_PASS=...
 export QT_ANDROID_KEYSTORE_KEY_PASS=...

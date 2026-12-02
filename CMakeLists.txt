@@ -188,7 +188,9 @@ if(ANDROID)
     foreach(_file IN LISTS _android_files)
         configure_file(android/${_file} ${CEDARVIEW_ANDROID_PACKAGE}/${_file} COPYONLY)
     endforeach()
-    configure_file(assets/appicon.png ${CEDARVIEW_ANDROID_PACKAGE}/res/mipmap/icon.png COPYONLY)
+    # Remove the pre-API 26 fallback from existing Android build trees.
+    file(REMOVE "${CEDARVIEW_ANDROID_PACKAGE}/res/mipmap/icon.png"
+                "${CMAKE_CURRENT_BINARY_DIR}/android-build/res/mipmap/icon.png")
     configure_file(assets/appicon_foreground.png
                    ${CEDARVIEW_ANDROID_PACKAGE}/res/mipmap/icon_foreground.png COPYONLY)
     configure_file(assets/appicon_background.png
