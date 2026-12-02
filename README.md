@@ -12,7 +12,7 @@
 </div>
 
 <p align=center>
-  <img width="360" alt="CedarView screenshot" src="https://github.com/user-attachments/assets/ed1e70e7-e62e-42b8-8acf-fb059194c8ef" />
+  <img width="360" alt="CedarView screenshot" src="https://github.com/user-attachments/assets/66b92adf-1eaa-4592-bddc-22a558bf5be6" />
 </p>
 
 ---
@@ -24,16 +24,16 @@ Are you a student of Cedarville University? Do you wish there was an easier, fas
 CedarView is an app developed for **Android devices** to quickly display:
 
 - 🔔 Next Chapel speaker
-- ⏳ Your personal number of remaining Chapel skips
+- ⏳ Your remaining Chapel skips
 - 💵 Your FLEX dollar balance
-- 🍽️ Your remaining meal scans
-- 🍳 What Homecooking is serving at the next/current meal
+- 🍳 What Chucks is serving
+- And so much more!
 
 ## Install
 
-> This app isn't currently available on Google Play — you'll need to grab it from this repo. The full source code is open and public. Fair warning: development was heavily assisted with artificial intelligence. It's been thoroughly tested, but if you run into issues, email **sorenbrumbach@cedarville.edu** from your `@cedarville.edu` address.
+It is highly recommended that you install this app through the Google Play store for automatic updates, and an easier install. You can install it from [HERE](https://play.google.com/store/apps/details?id=com.kromakobra.cedarview&hl=en_US).
 
-### Steps
+If you would like to install it from this repo you can follow these steps:
 
 1. Click on the [most recent release](../../releases/latest) to download the `.apk` file.
 2. Depending on your phone, you may need to allow the install:
@@ -41,8 +41,6 @@ CedarView is an app developed for **Android devices** to quickly display:
    - **All phones** — Chrome will warn on download → tap **Keep**. Open the file and allow "install unknown apps" for your browser when prompted. Play Protect will flag an unknown developer → **More details** → **Install anyway**.
    - Requires a 64-bit phone running Android 9 or newer (any Pixel, or Samsung/Motorola from ~2019 on).
 3. Launch the app and sign in with your Cedarville account. Sign-in is handled through Microsoft, so CedarView never sees or collects your login info.
-
-> **Coming from v0.1.0?** Later releases install as a separate app (the app's internal ID changed ahead of Google Play). Uninstall the old CedarView afterwards. You'll just need to sign in once more.
 
 ## Privacy
 
