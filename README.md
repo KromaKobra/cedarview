@@ -1,47 +1,86 @@
-<h1 align=center>CedarView</h1>
+<div align="center">
 
-<div align=center>
+<img src="assets/logo-512-transparent.png" width="120" alt="CedarView logo">
 
-![GitHub last commit](https://img.shields.io/github/last-commit/KromaKobra/cedarview?style=for-the-badge&labelColor=101418&color=9ccbfb)
-![GitHub repo size](https://img.shields.io/github/repo-size/KromaKobra/cedarview?style=for-the-badge&labelColor=101418&color=d3bfe6)
-[![Ko-Fi donate](https://img.shields.io/badge/donate-kofi?style=for-the-badge&logo=ko-fi&logoColor=ffffff&label=ko-fi&labelColor=101418&color=f16061&link=https%3A%2F%2Fko-fi.com%2Fkromakobra)](https://ko-fi.com/kromakobra)
-[![Discord invite](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscordapp.com%2Fapi%2Finvites%2FsGgZGGggmE%3Fwith_counts%3Dtrue&query=approximate_member_count&style=for-the-badge&logo=discord&logoColor=ffffff&label=discord&labelColor=101418&color=96f1f1&link=https%3A%2F%2Fdiscord.gg%2sGgZGGggmE)](https://discord.gg/sGgZGGggmE)
+# CedarView
 
-<p align=center><strong>An Android app to display all your changing myCU info in one place!</strong></p>
+### Your myCU info, one tap away
+
+**Chapel, meal plan and dining** for Cedarville students.<br>
+Everything you check on myCU, without the digging.
+
+[![Google Play](https://img.shields.io/badge/Google_Play-Get_it-5A9AD6?style=for-the-badge&logo=googleplay&logoColor=white&labelColor=black)](https://play.google.com/store/apps/details?id=com.kromakobra.cedarview)&nbsp;&nbsp;
+![Android 9+](https://img.shields.io/badge/Android-9%2B-5A9AD6?style=for-the-badge&logo=android&logoColor=white&labelColor=black)&nbsp;&nbsp;
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-5A9AD6?style=for-the-badge&logo=kofi&logoColor=white&labelColor=black)](https://ko-fi.com/kromakobra)
+
+[**Install**](#install) &nbsp;·&nbsp; [**Features**](#features) &nbsp;·&nbsp; [**Privacy**](PRIVACY.md) &nbsp;·&nbsp; [**Discord**](https://discord.gg/sGgZGGggmE)
+
+<br>
+
+<img src="https://github.com/user-attachments/assets/66b92adf-1eaa-4592-bddc-22a558bf5be6" width="360" alt="CedarView's Today screen">
+
+<sub>Today shows what matters right now: chapel, your next meal, or curfew.</sub>
 
 </div>
 
-<p align=center>
-  <img width="360" alt="CedarView screenshot" src="https://github.com/user-attachments/assets/66b92adf-1eaa-4592-bddc-22a558bf5be6" />
-</p>
+## What is CedarView?
 
----
+CedarView is an Android app for Cedarville University students. Sign in once with your Cedarville account, and your chapel skips, flex balance and dining menus are all on one screen.
 
-## About
+It's an unofficial app made by a student. It isn't made or endorsed by Cedarville University.
 
-Are you a student of Cedarville University? Do you wish there was an easier, faster way to view myCU info than going to the website and searching? Well now there is!
+## Features
 
-CedarView is an app developed for **Android devices** to quickly display:
+- **Today:** the chapel on a chapel morning, the next meal during the day, and curfew at night.
+- **Chapel:** upcoming speakers, your remaining skips, and a button to watch live.
+- **Meal plan:** your flex balance, meal exchanges, and how much you can spend each week to make it last the term.
+- **Menus:** what Chucks and The Commons Express are serving, any day of the week. Hide dishes with allergens you avoid.
+- **Dining hours:** what's open now and what opens next.
+- **Campus:** buildings grouped by when they close, with search and starred places.
+- **Works offline:** your last figures stay on screen, with a note of how old they are.
 
-- 🔔 Next Chapel speaker
-- ⏳ Your remaining Chapel skips
-- 💵 Your FLEX dollar balance
-- 🍳 What Chucks is serving
-- And so much more!
+Not signed in yet? Look around with sample data first.
 
 ## Install
 
-It is highly recommended that you install this app through the Google Play store for automatic updates, and an easier install. You can install it from [HERE](https://play.google.com/store/apps/details?id=com.kromakobra.cedarview&hl=en_US).
+Get it from [Google Play](https://play.google.com/store/apps/details?id=com.kromakobra.cedarview). It updates itself from there.
 
-If you would like to install it from this repo you can follow these steps:
+You need a 64-bit phone running Android 9 or newer. That's any Pixel, or a Samsung or Motorola from about 2019 on.
 
-1. Click on the [most recent release](../../releases/latest) to download the `.apk` file.
-2. Depending on your phone, you may need to allow the install:
-   - **Samsung** — Settings → Security and privacy → Auto Blocker → turn off. (On One UI 6.1+ this is on by default and blocks installs outright, with no "install anyway" option.)
-   - **All phones** — Chrome will warn on download → tap **Keep**. Open the file and allow "install unknown apps" for your browser when prompted. Play Protect will flag an unknown developer → **More details** → **Install anyway**.
-   - Requires a 64-bit phone running Android 9 or newer (any Pixel, or Samsung/Motorola from ~2019 on).
-3. Launch the app and sign in with your Cedarville account. Sign-in is handled through Microsoft, so CedarView never sees or collects your login info.
+<details>
+<summary><b>Install the APK by hand instead</b></summary>
+
+<br>
+
+1. Download the `.apk` from the [latest release](../../releases/latest).
+2. Chrome will warn about the download. Tap **Keep**.
+3. Open the file and allow your browser to install unknown apps.
+4. If Play Protect flags it, tap **More details**, then **Install anyway**.
+
+> [!NOTE]
+> On Samsung phones, Auto Blocker stops these installs with no way around it. Turn it off first in **Settings → Security and privacy → Auto Blocker**.
+
+You'll need to download each new release yourself.
+
+</details>
 
 ## Privacy
 
-CedarView has no servers, no ads and no analytics. It talks only to Cedarville's own sites and Microsoft's sign-in page, and keeps everything on your phone. Full details are in the [privacy policy](PRIVACY.md).
+You sign in on Microsoft's own page, so CedarView never sees your password. The app has no servers, ads or analytics. It talks only to Cedarville's sites and Microsoft's sign-in, and keeps everything on your phone. Signing out deletes it.
+
+Read the full [privacy policy](PRIVACY.md).
+
+## Where to go next
+
+| I want to… | Go to |
+| --- | --- |
+| See what's new | [Releases](../../releases) |
+| Report a bug or request a feature | [Issues](../../issues) |
+| Ask a question | [Discord](https://discord.gg/sGgZGGggmE) |
+| Build it from source | [Android build guide](docs/android.md) or [on Arch Linux](docs/building-on-arch.md) |
+| Understand the code | [Architecture](docs/architecture.md) |
+| Run the tests | [Testing](docs/testing.md) |
+
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [Architecture](docs/architecture.md) for where the code lives, and [Testing](docs/testing.md) for how to run the tests. None of them need a network or a Cedarville account.
